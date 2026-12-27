@@ -1692,7 +1692,8 @@
           seats > 1 ? ' Nous avons réservé ' + seats + ' places à votre nom.'
                     : ' Nous avons réservé une place à votre nom.';
       }
-      if(seats === 1){
+      // Un lien sans nombre de places désigne un invité seul.
+      if(guest && seats <= 1){
         document.getElementById('label-att-no').textContent = 'Je ne pourrai pas venir, hélas';
       }
       if(seats > 1){
