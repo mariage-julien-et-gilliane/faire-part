@@ -1914,7 +1914,7 @@
     function showDone(r, ok){
       lastMail = r.body;
       rsvpCopybox.value = r.body;
-      document.getElementById('rsvp-done-name').textContent = r.name.split(' ')[0];
+      document.getElementById('rsvp-done-name').textContent = r.name;
       document.getElementById('rsvp-mail-link').href = r.mailto;
       document.getElementById('rsvp-wa-link').href = 'https://wa.me/33610943819?text=' + encodeURIComponent(r.body);
       document.getElementById('rsvp-ok').hidden = !ok;
