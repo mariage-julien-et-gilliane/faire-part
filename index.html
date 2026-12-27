@@ -1901,8 +1901,8 @@
       if(!r.error){ rsvpError.hidden = true; }
     }
     function syncCount(){
-      var yes = document.getElementById('rsvp-att-yes');
-      document.getElementById('field-count').hidden = !(guestSeats > 1 && yes.checked);
+      var no = document.getElementById('rsvp-att-no');
+      document.getElementById('field-count').hidden = !(guestSeats > 1) || no.checked;
     }
     rsvpForm.addEventListener('change', syncCount);
     syncCount();
