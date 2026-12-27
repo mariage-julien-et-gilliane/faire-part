@@ -1106,7 +1106,7 @@
   }
   .hotel .link-btn:hover{ color:var(--cream-050); border-color:var(--cream-050); }
   .gift-section .section-title{ max-width:26ch; margin-bottom:1rem; }
-  .dresscode-section .section-title{ margin-bottom:0.2rem; }
+  .dresscode-section .section-title{ margin-bottom:1.1rem; }
 
 
   .btn-outline{
@@ -1518,11 +1518,6 @@
     <div class="section-inner wrap">
       <p class="eyebrow" style="color:var(--gold-300)">Dress code</p>
       <h2 class="section-title">Chic &amp; élégant</h2>
-      <svg class="sprig" viewBox="0 0 120 44" aria-hidden="true" style="width:90px;height:33px;margin:0.4rem auto 1.2rem;">
-        <path d="M60 22 C 40 22 20 22 4 22" /><path d="M60 22 C 80 22 100 22 116 22" />
-        <ellipse cx="36" cy="16" rx="6" ry="3.2" transform="rotate(-18 36 16)"/><ellipse cx="84" cy="16" rx="6" ry="3.2" transform="rotate(18 84 16)"/>
-        <ellipse cx="60" cy="22" rx="4.5" ry="4.5"/>
-      </svg>
       <p class="section-text">Tenue de soirée : costume et chaussures fermées pour les messieurs, préférence robe longue et talons pour les dames. Le blanc est réservé à la mariée.</p>
     </div>
   </section>
@@ -1611,12 +1606,12 @@
         <p class="rsvp-as" id="rsvp-as" hidden></p>
         <div class="rsvp-choice" role="radiogroup" aria-label="Serez-vous des nôtres ?">
           <label class="choice">
-            <input type="radio" id="rsvp-att-yes" name="attendance" value="Avec grand plaisir" required>
+            <input type="radio" id="rsvp-att-yes" name="attendance" value="Présent" required>
             <span>Avec grand plaisir</span>
           </label>
           <label class="choice">
-            <input type="radio" id="rsvp-att-no" name="attendance" value="Nous serons absents, hélas">
-            <span>Nous serons absents, hélas</span>
+            <input type="radio" id="rsvp-att-no" name="attendance" value="Absent">
+            <span id="label-att-no">Nous ne pourrons pas venir, hélas</span>
           </label>
         </div>
         <label class="field" id="field-count" hidden>
@@ -1627,7 +1622,7 @@
           <span class="field-label">Prénom et nom</span>
           <input type="text" id="rsvp-name" name="name" autocomplete="name" required>
         </label>
-        <label class="field">
+        <label class="field" id="field-message">
           <span class="field-label">Précisez si allergie ou régime alimentaire spécifique</span>
           <textarea id="rsvp-message" name="message" rows="3"></textarea>
         </label>
@@ -1696,6 +1691,9 @@
         document.getElementById('rsvp-seats').textContent =
           seats > 1 ? ' Nous avons réservé ' + seats + ' places à votre nom.'
                     : ' Nous avons réservé une place à votre nom.';
+      }
+      if(seats === 1){
+        document.getElementById('label-att-no').textContent = 'Je ne pourrai pas venir, hélas';
       }
       if(seats > 1){
         var sel = document.getElementById('rsvp-count');
@@ -1871,18 +1869,18 @@
 
     function buildRsvp(){
       var att = rsvpForm.querySelector('input[name="attendance"]:checked');
-      var field = function(n){ return rsvpForm.querySelector('[name="' + n + '"]'); };
-      var nameField = document.getElementById('field-name');
-      var name = guestName || field('name').value.trim();
-      var msg = field('message').value.trim();
-      var countField = document.getElementById('field-count');
-      var coming = document.getElementById('rsvp-att-yes').checked;
-      var count = countField.hidden ? (coming ? String(guestSeats || 1) : '0') : field('count').value;
       if(!att){ return { error: 'Merci de nous dire si vous serez des nôtres.' }; }
+      var field = function(n){ return rsvpForm.querySelector('[name="' + n + '"]'); };
+      var name = guestName || field('name').value.trim();
       if(!name){ return { error: 'Merci d’indiquer votre prénom et votre nom.' }; }
+      var coming = document.getElementById('rsvp-att-yes').checked;
+      var countField = document.getElementById('field-count');
+      var count = coming ? (countField.hidden ? String(guestSeats || 1) : field('count').value) : '0';
+      var msg = document.getElementById('field-message').hidden ? '' : field('message').value.trim();
+      var attLabel = att.parentNode.querySelector('span').textContent;
       var body = 'Réponse RSVP — Mariage Julien & Gilliane\n\n' +
         'Invité : ' + name + '\n' +
-        'Serez-vous des nôtres ? : ' + att.value + '\n' +
+        'Serez-vous des nôtres ? : ' + attLabel + '\n' +
         'Nombre de personnes : ' + count + '\n' +
         'Allergie / régime alimentaire : ' + (msg || '—') + '\n';
       var subject = 'RSVP — ' + name + ' — ' + att.value;
@@ -1901,8 +1899,9 @@
       if(!r.error){ rsvpError.hidden = true; }
     }
     function syncCount(){
-      var no = document.getElementById('rsvp-att-no');
-      document.getElementById('field-count').hidden = !(guestSeats > 1) || no.checked;
+      var absent = document.getElementById('rsvp-att-no').checked;
+      document.getElementById('field-count').hidden = !(guestSeats > 1) || absent;
+      document.getElementById('field-message').hidden = absent;
     }
     rsvpForm.addEventListener('change', syncCount);
     syncCount();
