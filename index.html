@@ -1657,6 +1657,16 @@
 
 <script>
   (function(){
+    // « Cher / Chère / Chers / Chères » : le pluriel vient du nom, le genre du lien (&g=f ou m).
+    function greetingFrom(name, g){
+      var n = String(name).replace(/\s+/g, ' ').trim();
+      if(/^famille\s/i.test(n)){ return 'Chère famille ' + n.replace(/^famille\s+/i, ''); }
+      if(/\s+et\s+|\s*&\s*/i.test(n)){ return (g === 'f' ? 'Chères ' : 'Chers ') + n; }
+      if(g === 'f'){ return 'Chère ' + n; }
+      if(g === 'm'){ return 'Cher ' + n; }
+      return '';
+    }
+
     // Invité : inscrit ici pour une page dédiée, ou passé dans le lien (?n=...&c=...&p=2).
     var GUEST = {"name":"","greeting":"","seats":0};
     var guestName = '';
@@ -1667,6 +1677,7 @@
       var params = new URLSearchParams(qs);
       var guest = (params.get('n') || params.get('invite') || GUEST.name || '').trim();
       var hello = (params.get('c') || GUEST.greeting || '').trim();
+      if(!hello && guest){ hello = greetingFrom(guest, params.get('g')); }
       var seats = parseInt(params.get('p'), 10) || GUEST.seats || 0;
       if(guest){
         var envGuest = document.getElementById('env-guest');
