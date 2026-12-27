@@ -1632,7 +1632,7 @@
       <p class="noscript-rsvp">Écrivez-nous par mail à <a href="mailto:julien.choukroun99@gmail.com">julien.choukroun99@gmail.com</a> ou par WhatsApp au <a href="https://wa.me/33610943819">+33&nbsp;6&nbsp;10&nbsp;94&nbsp;38&nbsp;19</a>, en précisant votre nom, si vous serez des nôtres, le nombre de personnes, et vos éventuelles allergies ou régimes alimentaires.</p>
       <div class="rsvp-done" id="rsvp-done" hidden>
         <p class="rsvp-done-title">Merci <span id="rsvp-done-name"></span> !</p>
-        <p class="rsvp-done-text" id="rsvp-ok" hidden>Votre réponse nous est bien parvenue. Nous avons hâte de célébrer avec vous.</p>
+        <p class="rsvp-done-text" id="rsvp-ok" hidden></p>
         <div id="rsvp-fallback" hidden>
           <p class="rsvp-done-text">Votre réponse n'a pas pu nous être transmise automatiquement. Envoyez-la-nous en un clic :</p>
           <p class="rsvp-done-text small">Par <a id="rsvp-mail-link" href="mailto:julien.choukroun99@gmail.com" target="_blank" rel="noopener">e-mail</a> ou par WhatsApp au <a id="rsvp-wa-link" href="https://wa.me/33610943819" target="_blank" rel="noopener">+33&nbsp;6&nbsp;10&nbsp;94&nbsp;38&nbsp;19</a> — ou copiez le texte ci-dessous et envoyez-le à <a href="mailto:julien.choukroun99@gmail.com" target="_blank" rel="noopener">julien.choukroun99@gmail.com</a>.</p>
@@ -1917,6 +1917,9 @@
       document.getElementById('rsvp-done-name').textContent = r.name;
       document.getElementById('rsvp-mail-link').href = r.mailto;
       document.getElementById('rsvp-wa-link').href = 'https://wa.me/33610943819?text=' + encodeURIComponent(r.body);
+      document.getElementById('rsvp-ok').textContent = r.attendance === 'Présent'
+        ? 'Votre réponse nous est bien parvenue. Nous avons hâte de célébrer avec vous.'
+        : 'Votre réponse nous est bien parvenue. Vous nous manquerez, nous penserons à vous ce jour-là.';
       document.getElementById('rsvp-ok').hidden = !ok;
       document.getElementById('rsvp-fallback').hidden = !!ok;
       rsvpSend.textContent = sendLabel;
