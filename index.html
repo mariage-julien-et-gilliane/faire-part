@@ -1055,8 +1055,43 @@
     padding:1.15rem 0.2rem;
     border-bottom:1px solid var(--line-on-wine);
   }
-  .hotel-name{ font-size:1.3rem; font-weight:500; color:var(--cream-050); margin:0 0 0.15rem; }
-  .hotel-desc{ margin:0; font-size:0.98rem; color:var(--cream-200); }
+  .section-note{
+    max-width:40ch;
+    margin:0.7rem auto 0;
+    font-size:0.92rem;
+    font-style:italic;
+    color:var(--cream-200);
+    opacity:.85;
+  }
+  .hotel-group{
+    margin:2.4rem 0 0.9rem;
+    text-align:center;
+    font-family:'Jost', sans-serif;
+    font-size:0.66rem;
+    letter-spacing:0.26em;
+    text-transform:uppercase;
+    color:var(--gold-300);
+  }
+  .hotel-group:first-of-type{ margin-top:0; }
+  .hotel-name{ font-size:1.25rem; font-weight:500; color:var(--cream-050); margin:0 0 0.2rem; }
+  .hotel-name .stars{
+    margin-left:0.4rem;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    color:var(--gold-400);
+    white-space:nowrap;
+  }
+  .hotel-meta{
+    margin:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.45rem;
+    font-family:'Jost', sans-serif;
+    font-size:0.74rem;
+    letter-spacing:0.07em;
+    color:var(--cream-200);
+  }
+  .hotel-meta .sep{ color:var(--gold-600); }
   .hotel .link-btn{
     flex:none;
     font-family:'Jost', sans-serif;
@@ -1140,7 +1175,9 @@
     grid-template-columns:1fr 1fr;
     gap:0.7rem;
   }
-  .rsvp-form[hidden], .rsvp-done[hidden], .form-error[hidden]{ display:none; }
+  .rsvp-form[hidden], .rsvp-done[hidden], .form-error[hidden],
+  .field[hidden], .rsvp-as[hidden], .env-guest[hidden], .rsvp-guest[hidden],
+  #rsvp-fallback[hidden], .rsvp-done-text[hidden]{ display:none; }
   .choice{ position:relative; cursor:pointer; display:flex; }
   .choice span{ flex:1; }
   .choice input{ position:absolute; opacity:0; width:1px; height:1px; }
@@ -1173,6 +1210,30 @@
     text-transform:uppercase;
     color:var(--gold-300);
   }
+  .rsvp-as{
+    margin:0;
+    font-size:1rem;
+    font-style:italic;
+    color:var(--cream-200);
+    text-align:center;
+  }
+  .rsvp-as strong{ font-weight:500; font-style:normal; color:var(--cream-050); }
+  .field select{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid rgba(232,214,184,0.5);
+    border-radius:0;
+    padding:0.55rem 0.1rem;
+    font-family:'EB Garamond', Georgia, serif;
+    font-size:1.1rem;
+    color:var(--cream-050);
+    outline:none;
+    appearance:none;
+    -webkit-appearance:none;
+  }
+  .field select:focus{ border-bottom-color:var(--gold-300); }
+  .field select option{ background:var(--burgundy); color:var(--cream-050); }
   .field input, .field textarea{
     width:100%;
     background:transparent;
@@ -1472,30 +1533,57 @@
     <div class="wrap">
       <div class="section-inner" style="margin-bottom:2rem;">
         <p class="eyebrow" style="color:var(--gold-300)">Hébergement</p>
-        <h2 class="section-title">Hôtels à proximité</h2>
-        <p class="section-text" style="margin-top:0.6rem;">Quelques adresses à Villefranche-sur-Mer, à quelques minutes du domaine.</p>
+        <h2 class="section-title">Hôtels recommandés</h2>
+        <p class="section-note">Tarifs indicatifs, à confirmer au moment de la réservation.</p>
       </div>
+
+      <p class="hotel-group">Villefranche-sur-Mer &amp; Nice</p>
       <ul class="hotel-list">
         <li class="hotel">
           <div class="hotel-main">
-            <h3 class="hotel-name">Welcome Hôtel</h3>
-            <p class="hotel-desc">Sur le port de Villefranche, face à la rade.</p>
+            <h3 class="hotel-name">Mama Shelter Nice <span class="stars" aria-label="4 étoiles">★★★★</span></h3>
+            <p class="hotel-meta"><span>à partir de 263&nbsp;€ la nuit</span><span class="sep">·</span><span>12&nbsp;min en voiture</span></p>
           </div>
-          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&query=Welcome+Hotel+Villefranche-sur-Mer" target="_blank" rel="noopener">Voir</a>
+          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mama+Shelter+Nice" target="_blank" rel="noopener">Voir</a>
         </li>
         <li class="hotel">
           <div class="hotel-main">
-            <h3 class="hotel-name">Hôtel Versailles</h3>
-            <p class="hotel-desc">Vue sur la baie, piscine, à deux pas de la vieille ville.</p>
+            <h3 class="hotel-name">Hôtel La Flore <span class="stars" aria-label="3 étoiles">★★★</span></h3>
+            <p class="hotel-meta"><span>à partir de 262&nbsp;€ la nuit</span><span class="sep">·</span><span>11&nbsp;min en voiture</span></p>
           </div>
-          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Versailles+Villefranche-sur-Mer" target="_blank" rel="noopener">Voir</a>
+          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+La+Flore+Villefranche-sur-Mer" target="_blank" rel="noopener">Voir</a>
         </li>
         <li class="hotel">
           <div class="hotel-main">
-            <h3 class="hotel-name">Hôtel La Flore</h3>
-            <p class="hotel-desc">Maison provençale sur les hauteurs, vue mer.</p>
+            <h3 class="hotel-name">Résidence Pierre &amp; Vacances l’Ange Gardien <span class="stars" aria-label="3 étoiles">★★★</span></h3>
+            <p class="hotel-meta"><span>à partir de 209&nbsp;€ la nuit</span><span class="sep">·</span><span>13&nbsp;min en voiture</span></p>
           </div>
-          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+La+Flore+Villefranche-sur-Mer" target="_blank" rel="noopener">Voir</a>
+          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Pierre+%26+Vacances+Ange+Gardien+Villefranche-sur-Mer" target="_blank" rel="noopener">Voir</a>
+        </li>
+      </ul>
+
+      <p class="hotel-group">Villeneuve-Loubet</p>
+      <ul class="hotel-list">
+        <li class="hotel">
+          <div class="hotel-main">
+            <h3 class="hotel-name">Mercure Villeneuve Loubet Plage <span class="stars" aria-label="4 étoiles">★★★★</span></h3>
+            <p class="hotel-meta"><span>à partir de 230&nbsp;€ la nuit</span><span class="sep">·</span><span>34&nbsp;min en voiture</span></p>
+          </div>
+          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Mercure+Villeneuve+Loubet+Plage" target="_blank" rel="noopener">Voir</a>
+        </li>
+        <li class="hotel">
+          <div class="hotel-main">
+            <h3 class="hotel-name">Hôtel Bahia <span class="stars" aria-label="3 étoiles">★★★</span></h3>
+            <p class="hotel-meta"><span>à partir de 180&nbsp;€ la nuit</span><span class="sep">·</span><span>31&nbsp;min en voiture</span></p>
+          </div>
+          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Bahia+Villeneuve-Loubet" target="_blank" rel="noopener">Voir</a>
+        </li>
+        <li class="hotel">
+          <div class="hotel-main">
+            <h3 class="hotel-name">B&amp;B HOTEL Villeneuve Loubet Plage <span class="stars" aria-label="2 étoiles">★★</span></h3>
+            <p class="hotel-meta"><span>à partir de 92&nbsp;€ la nuit</span><span class="sep">·</span><span>31&nbsp;min en voiture</span></p>
+          </div>
+          <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=B%26B+Hotel+Villeneuve+Loubet+Plage" target="_blank" rel="noopener">Voir</a>
         </li>
       </ul>
     </div>
@@ -1520,6 +1608,7 @@
       <h2>Serez-vous des nôtres ?</h2>
       <p class="sub">Merci de nous répondre avant le 1er mai 2027.<span id="rsvp-seats"></span></p>
       <form class="rsvp-form" id="rsvp-form" novalidate>
+        <p class="rsvp-as" id="rsvp-as" hidden></p>
         <div class="rsvp-choice" role="radiogroup" aria-label="Serez-vous des nôtres ?">
           <label class="choice">
             <input type="radio" id="rsvp-att-yes" name="attendance" value="Avec grand plaisir" required>
@@ -1530,13 +1619,13 @@
             <span>Nous serons absents, hélas</span>
           </label>
         </div>
-        <label class="field">
+        <label class="field" id="field-count" hidden>
+          <span class="field-label">Combien serez-vous ?</span>
+          <select id="rsvp-count" name="count"></select>
+        </label>
+        <label class="field" id="field-name">
           <span class="field-label">Prénom et nom</span>
           <input type="text" id="rsvp-name" name="name" autocomplete="name" required>
-        </label>
-        <label class="field">
-          <span class="field-label">Adresse email</span>
-          <input type="email" id="rsvp-email" name="email" autocomplete="email" required>
         </label>
         <label class="field">
           <span class="field-label">Précisez si allergie ou régime alimentaire spécifique</span>
@@ -1548,11 +1637,16 @@
       <p class="noscript-rsvp">Écrivez-nous par mail à <a href="mailto:julien.choukroun99@gmail.com">julien.choukroun99@gmail.com</a> ou par WhatsApp au <a href="https://wa.me/33610943819">+33&nbsp;6&nbsp;10&nbsp;94&nbsp;38&nbsp;19</a>, en précisant votre nom, si vous serez des nôtres, le nombre de personnes, et vos éventuelles allergies ou régimes alimentaires.</p>
       <div class="rsvp-done" id="rsvp-done" hidden>
         <p class="rsvp-done-title">Merci <span id="rsvp-done-name"></span> !</p>
-        <p class="rsvp-done-text">Votre messagerie devrait s'ouvrir avec votre réponse pré-remplie : il ne vous reste qu'à l'envoyer.</p>
-        <p class="rsvp-done-text small">Rien ne s'est ouvert ? <a id="rsvp-mail-link" href="mailto:julien.choukroun99@gmail.com" target="_blank" rel="noopener">Ouvrir ma messagerie</a>, ou copiez le texte ci-dessous et envoyez-le par mail à <a href="mailto:julien.choukroun99@gmail.com" target="_blank" rel="noopener">julien.choukroun99@gmail.com</a> ou par WhatsApp au <a id="rsvp-wa-link" href="https://wa.me/33610943819" target="_blank" rel="noopener">+33&nbsp;6&nbsp;10&nbsp;94&nbsp;38&nbsp;19</a>.</p>
-        <textarea class="rsvp-copybox" id="rsvp-copybox" rows="6" readonly></textarea>
+        <p class="rsvp-done-text" id="rsvp-ok" hidden>Votre réponse nous est bien parvenue. Nous avons hâte de célébrer avec vous.</p>
+        <div id="rsvp-fallback" hidden>
+          <p class="rsvp-done-text">Votre réponse n'a pas pu nous être transmise automatiquement. Envoyez-la-nous en un clic :</p>
+          <p class="rsvp-done-text small">Par <a id="rsvp-mail-link" href="mailto:julien.choukroun99@gmail.com" target="_blank" rel="noopener">e-mail</a> ou par WhatsApp au <a id="rsvp-wa-link" href="https://wa.me/33610943819" target="_blank" rel="noopener">+33&nbsp;6&nbsp;10&nbsp;94&nbsp;38&nbsp;19</a> — ou copiez le texte ci-dessous et envoyez-le à <a href="mailto:julien.choukroun99@gmail.com" target="_blank" rel="noopener">julien.choukroun99@gmail.com</a>.</p>
+          <textarea class="rsvp-copybox" id="rsvp-copybox" rows="6" readonly></textarea>
+          <div class="rsvp-done-actions">
+            <button type="button" class="linklike" id="rsvp-copy">Copier ma réponse</button>
+          </div>
+        </div>
         <div class="rsvp-done-actions">
-          <button type="button" class="linklike" id="rsvp-copy">Copier ma réponse</button>
           <button type="button" class="linklike" id="rsvp-again">Modifier ma réponse</button>
         </div>
       </div>
@@ -1570,6 +1664,8 @@
   (function(){
     // Invité : inscrit ici pour une page dédiée, ou passé dans le lien (?n=...&c=...&p=2).
     var GUEST = {"name":"","greeting":"","seats":0};
+    var guestName = '';
+    var guestSeats = 0;
     try{
       var qs = window.location.search || '';
       if(!qs && window.location.hash.indexOf('=') > -1){ qs = '?' + window.location.hash.slice(1); }
@@ -1584,14 +1680,32 @@
         var rsvpGuest = document.getElementById('rsvp-guest');
         rsvpGuest.textContent = guest;
         rsvpGuest.hidden = false;
-        var nameField = document.querySelector('#rsvp-form [name="name"]');
-        if(nameField && !nameField.value){ nameField.value = guest; }
+        guestName = guest;
+        // The link already says who this is: no need to ask for a name.
+        var nameField = document.getElementById('field-name');
+        nameField.hidden = true;
+        document.getElementById('rsvp-name').required = false;
+        var asLine = document.getElementById('rsvp-as');
+        asLine.innerHTML = 'Vous répondez en tant que <strong></strong>';
+        asLine.querySelector('strong').textContent = guest;
+        asLine.hidden = false;
         document.title = guest + ' — Julien & Gilliane';
       }
       if(seats > 0){
+        guestSeats = seats;
         document.getElementById('rsvp-seats').textContent =
           seats > 1 ? ' Nous avons réservé ' + seats + ' places à votre nom.'
                     : ' Nous avons réservé une place à votre nom.';
+      }
+      if(seats > 1){
+        var sel = document.getElementById('rsvp-count');
+        for(var i = 1; i <= seats; i++){
+          var opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = i + (i > 1 ? ' personnes' : ' personne');
+          sel.appendChild(opt);
+        }
+        sel.value = String(seats);
       }
     }catch(err){}
 
@@ -1758,19 +1872,22 @@
     function buildRsvp(){
       var att = rsvpForm.querySelector('input[name="attendance"]:checked');
       var field = function(n){ return rsvpForm.querySelector('[name="' + n + '"]'); };
-      var name = field('name').value.trim();
-      var email = field('email').value.trim();
+      var nameField = document.getElementById('field-name');
+      var name = guestName || field('name').value.trim();
       var msg = field('message').value.trim();
+      var countField = document.getElementById('field-count');
+      var coming = document.getElementById('rsvp-att-yes').checked;
+      var count = countField.hidden ? (coming ? String(guestSeats || 1) : '0') : field('count').value;
       if(!att){ return { error: 'Merci de nous dire si vous serez des nôtres.' }; }
       if(!name){ return { error: 'Merci d’indiquer votre prénom et votre nom.' }; }
-      if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ return { error: 'Merci d’indiquer une adresse email valide.' }; }
       var body = 'Réponse RSVP — Mariage Julien & Gilliane\n\n' +
+        'Invité : ' + name + '\n' +
         'Serez-vous des nôtres ? : ' + att.value + '\n' +
-        'Prénom et nom : ' + name + '\n' +
-        'Adresse email : ' + email + '\n' +
+        'Nombre de personnes : ' + count + '\n' +
         'Allergie / régime alimentaire : ' + (msg || '—') + '\n';
       var subject = 'RSVP — ' + name + ' — ' + att.value;
-      return { name: name, body: body, mailto: 'mailto:' + rsvpTo + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
+      return { name: name, attendance: att.value, count: count, message: msg,
+               body: body, mailto: 'mailto:' + rsvpTo + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
     }
 
     var rsvpSend = document.getElementById('rsvp-send');
@@ -1783,31 +1900,59 @@
       rsvpSend.href = r.error ? 'mailto:' + rsvpTo : r.mailto;
       if(!r.error){ rsvpError.hidden = true; }
     }
+    function syncCount(){
+      var yes = document.getElementById('rsvp-att-yes');
+      document.getElementById('field-count').hidden = !(guestSeats > 1 && yes.checked);
+    }
+    rsvpForm.addEventListener('change', syncCount);
+    syncCount();
+
     rsvpForm.addEventListener('input', refreshMailto);
     rsvpForm.addEventListener('change', refreshMailto);
     refreshMailto();
 
-    function showDone(r){
+    function showDone(r, ok){
       lastMail = r.body;
       rsvpCopybox.value = r.body;
       document.getElementById('rsvp-done-name').textContent = r.name.split(' ')[0];
       document.getElementById('rsvp-mail-link').href = r.mailto;
       document.getElementById('rsvp-wa-link').href = 'https://wa.me/33610943819?text=' + encodeURIComponent(r.body);
+      document.getElementById('rsvp-ok').hidden = !ok;
+      document.getElementById('rsvp-fallback').hidden = !!ok;
+      rsvpSend.textContent = sendLabel;
+      rsvpSend.style.pointerEvents = '';
       rsvpForm.hidden = true;
       rsvpDone.hidden = false;
     }
 
+    // Les réponses arrivent dans le Google Sheet lié à ce formulaire.
+    var GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSecTeQkEq-FNlIE4WW6l5y6c236Fmm7HZ5FvXRbGlrqyb7qjQ/formResponse';
+    var GFIELD = { name: 'entry.1768273311', attendance: 'entry.206592070', count: 'entry.1026612249', message: 'entry.701038590' };
+
+    function sendToSheet(r){
+      var data = new URLSearchParams();
+      data.append(GFIELD.name, r.name);
+      data.append(GFIELD.attendance, r.attendance);
+      data.append(GFIELD.count, r.count);
+      data.append(GFIELD.message, r.message);
+      // no-cors: la réponse n'est pas lisible, mais l'échec réseau l'est.
+      return fetch(GFORM, { method: 'POST', mode: 'no-cors', body: data });
+    }
+
+    var sendLabel = rsvpSend.textContent;
+
     rsvpSend.addEventListener('click', function(e){
+      e.preventDefault();
       var r = buildRsvp();
       if(r.error){
-        e.preventDefault();
         rsvpError.textContent = r.error;
         rsvpError.hidden = false;
         return;
       }
       rsvpError.hidden = true;
-      rsvpSend.href = r.mailto;
-      setTimeout(function(){ showDone(r); }, 120);
+      rsvpSend.textContent = 'Envoi…';
+      rsvpSend.style.pointerEvents = 'none';
+      sendToSheet(r).then(function(){ showDone(r, true); }, function(){ showDone(r, false); });
     });
 
     rsvpForm.addEventListener('submit', function(e){
